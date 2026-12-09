@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dr. PřiStav s.r.o. — Stavební firma Praha</title>
 <meta name="description" content="Stavební firma Dr. PřiStav s.r.o. — hrubé stavby, rekonstrukce, fasády, instalatérské práce. Praha a Středočeský kraj.">
+<!-- Google tag (gtag.js) — GA4 + Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R53YVE6444"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Cookie consent: spustíme analytics jen po souhlasu
+  gtag('consent','default',{
+    'ad_storage':'denied',
+    'analytics_storage':'denied',
+    'wait_for_update': 500
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-R53YVE6444');
+  gtag('config', 'AW-7840219625');
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -185,6 +201,45 @@ footer{background:#141614;padding:32px 72px;display:flex;justify-content:space-b
   .kontakt{grid-template-columns:1fr;padding:72px 24px;gap:48px}
   .form-row{grid-template-columns:1fr}
   footer{flex-direction:column;gap:16px;padding:24px}
+}
+
+/* ===== COOKIE LIŠTA ===== */
+#cookie-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:rgba(20,22,22,.97);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:20px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;
+  transform:translateY(100%);transition:transform .4s ease;
+}
+#cookie-bar.visible{transform:translateY(0)}
+#cookie-bar p{
+  font-size:13px;line-height:1.6;color:var(--beton);
+  flex:1;min-width:260px;max-width:680px;
+}
+#cookie-bar p a{color:var(--mech-s);text-decoration:underline}
+.cookie-btns{display:flex;gap:12px;flex-shrink:0}
+.cookie-btn-accept{
+  font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:var(--mech);color:#fff;border:none;
+  padding:10px 24px;border-radius:3px;cursor:pointer;
+  transition:background .2s;
+}
+.cookie-btn-accept:hover{background:var(--mech-s)}
+.cookie-btn-reject{
+  font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:transparent;color:var(--beton);border:1px solid rgba(255,255,255,.15);
+  padding:10px 20px;border-radius:3px;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.cookie-btn-reject:hover{border-color:rgba(255,255,255,.35);color:var(--kremova)}
+@media(max-width:600px){
+  #cookie-bar{padding:16px 20px}
+  .cookie-btns{width:100%}
+  .cookie-btn-accept,.cookie-btn-reject{flex:1;text-align:center}
 }
 </style>
 <script async src="https://tally.so/widgets/embed.js"></script>
@@ -837,6 +892,15 @@ function openLB(src){document.getElementById('lb-img').src=src;document.getEleme
 function closeLB(){document.getElementById('lb').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
 
+// Tally form submit → GA4 event
+window.addEventListener('message',function(e){
+  if(e.data && e.data.type==='tally-form-submitted'){
+    if(typeof gtag==='function'){
+      gtag('event','form_odeslani_kontakt',{'send_to':'G-R53YVE6444'});
+    }
+  }
+});
+
 // NAV scroll
 window.addEventListener('scroll',()=>{
   document.querySelector('nav').style.background=window.scrollY>50?'rgba(20,22,22,.98)':'rgba(30,32,32,.96)';
@@ -851,6 +915,53 @@ window.addEventListener('scroll',()=>{
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
   Poptávka zdarma
 </a>
+
+<!-- ===== COOKIE LIŠTA ===== -->
+<div id="cookie-bar" role="dialog" aria-label="Souhlas s cookies">
+  <p>
+    Používáme cookies ke sledování návštěvnosti (Google Analytics) a vyhodnocení reklamních kampaní (Google Ads).
+    Data zpracováváme v souladu s&nbsp;GDPR. Více v&nbsp;<a href="/zasady-cookies.html">zásadách ochrany osobních údajů</a>.
+  </p>
+  <div class="cookie-btns">
+    <button class="cookie-btn-reject" onclick="cookieReject()">Odmítnout</button>
+    <button class="cookie-btn-accept" onclick="cookieAccept()">Přijmout vše</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CONSENT_KEY = 'drpristav_cookie_consent';
+  var saved = localStorage.getItem(CONSENT_KEY);
+  if(!saved){
+    // Zobrazit lištu po 300ms
+    setTimeout(function(){
+      var bar = document.getElementById('cookie-bar');
+      if(bar) bar.classList.add('visible');
+    }, 300);
+  } else if(saved === 'accepted'){
+    grantConsent();
+  }
+  // Pokud odmítnuto — nic nespouštět (default je denied)
+})();
+
+function cookieAccept(){
+  localStorage.setItem('drpristav_cookie_consent','accepted');
+  document.getElementById('cookie-bar').classList.remove('visible');
+  grantConsent();
+}
+function cookieReject(){
+  localStorage.setItem('drpristav_cookie_consent','rejected');
+  document.getElementById('cookie-bar').classList.remove('visible');
+}
+function grantConsent(){
+  if(typeof gtag === 'function'){
+    gtag('consent','update',{
+      'ad_storage':'granted',
+      'analytics_storage':'granted'
+    });
+  }
+}
+</script>
 
 </body>
 </html>
