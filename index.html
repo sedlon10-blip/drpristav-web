@@ -46,6 +46,7 @@
   --mech:        #3D6B4A;
   --mech-s:      #4F8A5E;
   --mech-dark:   #2B4D35;
+  --mech-l:      #78B98A;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -111,7 +112,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .svc-desc{font-size:14px;line-height:1.65;color:var(--beton)}
 .svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .svc-tag{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mech);background:rgba(61,107,74,.1);padding:4px 10px;border-radius:2px}
-.svc-note{margin-top:24px;padding:20px 24px;background:#eeeae2;border-left:4px solid var(--mech);border-radius:3px;font-size:14px;color:var(--beton);line-height:1.65}
+.svc-note{margin-top:24px;padding:20px 24px;background:#eeeae2;border-left:4px solid var(--mech);border-radius:3px;font-size:14px;color:#4A504A;line-height:1.65}
 .svc-note strong{color:var(--grafit);font-weight:600}
 
 /* PROCESS */
@@ -123,7 +124,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .process-step:hover .step-num{background:var(--mech-dark);border-color:var(--mech)}
 .step-icon{width:24px;height:24px;stroke:var(--mech-s);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
 .step-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;color:var(--kremova);letter-spacing:.04em;margin-bottom:8px;line-height:1.1}
-.step-desc{font-size:13px;line-height:1.55;color:var(--beton)}
+.step-desc{font-size:13px;line-height:1.55;color:#A9B0A7}
 .process-cta{display:flex;gap:16px;margin-top:52px;justify-content:center}
 
 /* REFERENCE */
@@ -276,7 +277,7 @@ footer{background:#141614;padding:32px 72px;display:flex;justify-content:space-b
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">
+  <a href="#" class="nav-logo" aria-label="Dr. PřiStav – úvod">
     <svg id="Vrstva_1" data-name="Vrstva 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364.57 85.07">
   <defs>
     <style>
@@ -451,7 +452,7 @@ footer{background:#141614;padding:32px 72px;display:flex;justify-content:space-b
 
 <!-- JAK TO FUNGUJE -->
 <section class="process" id="postup">
-  <p class="section-label" style="color:var(--mech-s)">Spolupráce bez starostí</p>
+  <p class="section-label" style="color:var(--mech-l)">Spolupráce bez starostí</p>
   <h2 class="section-title light">Krok za krokem<br>k hotovému projektu.</h2>
   <div class="process-steps">
     <div class="process-step">
@@ -792,7 +793,7 @@ footer{background:#141614;padding:32px 72px;display:flex;justify-content:space-b
 
 <!-- PARTNEŘI -->
 <section class="partners-section" style="background:#141614;padding:64px 72px;border-top:1px solid rgba(255,255,255,.06)">
-  <p style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mech-s);font-weight:600;margin-bottom:12px">Spolupráce</p>
+  <p style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mech-l);font-weight:600;margin-bottom:12px">Spolupráce</p>
   <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;text-transform:uppercase;color:var(--kremova);margin-bottom:48px;line-height:1">Naši partneři</h2>
   <div class="partners-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
 
