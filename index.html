@@ -244,9 +244,10 @@ footer{background:#141614;padding:32px 72px;display:flex;justify-content:space-b
 @media(max-width:900px){
   .ba-section{padding:40px 20px!important}
   .ba-grid{grid-template-columns:1fr!important;gap:28px!important}
-  #ba-wrap{height:auto!important;aspect-ratio:4/3}
 }
+#ba-wrap{height:540px!important;max-width:440px;width:100%;margin:0 auto}
 @media(max-width:900px){
+  #ba-wrap{height:auto!important;aspect-ratio:4/5;max-width:420px}
   .partners-section{padding:48px 20px!important}
   .partners-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
   .onas-text{padding:56px 24px!important}
@@ -476,8 +477,8 @@ footer{background:#141614;padding:32px 72px;display:flex;justify-content:space-b
   <div class="ba-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:1200px;margin:0 auto">
 
     <div id="ba-wrap" style="position:relative;height:360px;overflow:hidden;border-radius:6px;cursor:col-resize;touch-action:pan-y">
-      <img src="images/tisice_pred.jpg" alt="Před" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
-      <img id="ba-po" src="images/tisice_po.jpg" alt="Po" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 50% 0 0);pointer-events:none">
+      <img src="images/tisice_ba_pred.jpg" alt="Před" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
+      <img id="ba-po" src="images/tisice_ba_po.jpg" alt="Po" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 50% 0 0);pointer-events:none">
       <div id="ba-handle" style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:40px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
         <div style="width:2px;flex:1;background:rgba(255,255,255,.7)"></div>
         <div style="width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0">
