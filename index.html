@@ -246,6 +246,12 @@ footer{background:#141614;padding:32px 72px;display:flex;justify-content:space-b
   .ba-grid{grid-template-columns:1fr!important;gap:28px!important}
   #ba-wrap{height:auto!important;aspect-ratio:4/3}
 }
+@media(max-width:900px){
+  .partners-section{padding:48px 20px!important}
+  .partners-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+  .onas-text{padding:56px 24px!important}
+  .onas-stats{gap:20px!important;flex-wrap:wrap}
+}
 @media(max-width:600px){
   #cookie-bar{padding:16px 20px 76px}
 }
@@ -771,10 +777,10 @@ footer{background:#141614;padding:32px 72px;display:flex;justify-content:space-b
 </section>
 
 <!-- PARTNEŘI -->
-<section style="background:#141614;padding:64px 72px;border-top:1px solid rgba(255,255,255,.06)">
+<section class="partners-section" style="background:#141614;padding:64px 72px;border-top:1px solid rgba(255,255,255,.06)">
   <p style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mech-s);font-weight:600;margin-bottom:12px">Spolupráce</p>
   <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;text-transform:uppercase;color:var(--kremova);margin-bottom:48px;line-height:1">Naši partneři</h2>
-  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
+  <div class="partners-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
 
     <a href="https://www.dek.cz" target="_blank" rel="noopener" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='rgba(79,138,94,.5)'" onmouseout="this.style.borderColor='rgba(255,255,255,.08)'">
       <div style="width:60px;height:60px;border-radius:50%;background:#e8001d;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;color:white;letter-spacing:-1px">DEK</div>
