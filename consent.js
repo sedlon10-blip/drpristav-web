@@ -15,6 +15,7 @@
   +'#cookie-bar.visible{transform:translateY(0)}#cookie-bar p{font-size:13px;line-height:1.6;color:#d8d5ce;flex:1;min-width:260px;max-width:680px;margin:0}#cookie-bar p a{color:#4F8A5E;text-decoration:underline}'
   +'.cookie-btns{display:flex;gap:12px;flex-shrink:0}.cookie-btns button{font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:10px 22px;border-radius:3px;cursor:pointer}'
   +'#ck-acc{background:#3D6B4A;color:#fff;border:none}#ck-acc:hover{background:#4F8A5E}#ck-rej{background:transparent;color:#d8d5ce;border:1px solid rgba(255,255,255,.2)}#ck-rej:hover{border-color:rgba(255,255,255,.4)}'
+  +'@media(min-width:601px){#cookie-bar{padding-right:280px}}'
   +'@media(max-width:600px){#cookie-bar{padding:16px 20px 76px}.cookie-btns{width:100%}.cookie-btns button{flex:1}}';
 
   function show(){
